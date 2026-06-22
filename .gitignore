@@ -1,0 +1,20 @@
+# Logs gerados a cada execução
+logs/
+
+# Ambiente e credenciais
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Arquivos de execução gerados
+files/
+
+# IDEs
+.vscode/
+.idea/
