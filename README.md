@@ -40,7 +40,7 @@ O `main.py` é o **único ponto de entrada** da aplicação. Sua responsabilidad
 
 1. Carregar variáveis de ambiente via `load_dotenv()`
 2. Criar instâncias únicas (singletons) de `LoggerFactory` e `AppSettings`
-3. Determinar qual workflow executar (via variável `_WORKFLOW`)
+3. Determinar qual workflow executar (via argumento de linha de comando)
 4. Instanciar o workflow com injeção de dependências
 5. Medir e registrar o tempo total de execução
 
@@ -209,10 +209,14 @@ pip install -r requirements.txt
 ### 3. Executar
 
 ```bash
-python main.py
+python main.py example_workflow
 ```
 
-O workflow executado é definido pela variável `_WORKFLOW` no `.env`.
+O nome do workflow é passado como argumento. Para ver os workflows disponíveis:
+
+```bash
+python main.py --help
+```
 
 ---
 
@@ -271,20 +275,22 @@ WORKFLOWS = {
 ### Passo 4 — Executar
 
 ```bash
-# No .env:
-_WORKFLOW=meu_novo_workflow
-
-python main.py
+python main.py meu_novo_workflow
 ```
 
 ---
 
 ## Variáveis de Ambiente
 
+O workflow é selecionado por argumento de linha de comando, não por variável de ambiente:
+
+```bash
+python main.py <nome-do-workflow>
+```
+
 | Variável | Descrição | Padrão |
 |---|---|---|
 | `_ENVIRONMENT` | `DEV` ou `PRD` | `DEV` |
-| `_WORKFLOW` | Nome do workflow a executar | `example_workflow` |
 | `_MES_REFERENCIA` | Mês de referência `YYYY-MM` (calculado automaticamente se vazio) | — |
 | `_API_URL` | URL base da API externa | `https://jsonplaceholder.typicode.com` |
 | `_API_KEY` | Bearer token da API (deixar vazio se não requer autenticação) | — |
